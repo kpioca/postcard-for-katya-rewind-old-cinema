@@ -1,0 +1,44 @@
+/* cyrillic */
+@font-face { font-family: 'Golos Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('./GolosText-400-normal-cyrillic.woff2') format('woff2'); }
+/* latin */
+@font-face { font-family: 'Golos Text'; font-style: normal; font-weight: 400; font-display: swap; src: url('./GolosText-400-normal-latin.woff2') format('woff2'); }
+/* cyrillic */
+@font-face { font-family: 'Golos Text'; font-style: normal; font-weight: 500; font-display: swap; src: url('./GolosText-500-normal-cyrillic.woff2') format('woff2'); }
+/* latin */
+@font-face { font-family: 'Golos Text'; font-style: normal; font-weight: 500; font-display: swap; src: url('./GolosText-500-normal-latin.woff2') format('woff2'); }
+/* cyrillic */
+@font-face { font-family: 'Golos Text'; font-style: normal; font-weight: 600; font-display: swap; src: url('./GolosText-600-normal-cyrillic.woff2') format('woff2'); }
+/* latin */
+@font-face { font-family: 'Golos Text'; font-style: normal; font-weight: 600; font-display: swap; src: url('./GolosText-600-normal-latin.woff2') format('woff2'); }
+/* cyrillic */
+@font-face { font-family: 'Golos Text'; font-style: normal; font-weight: 700; font-display: swap; src: url('./GolosText-700-normal-cyrillic.woff2') format('woff2'); }
+/* latin */
+@font-face { font-family: 'Golos Text'; font-style: normal; font-weight: 700; font-display: swap; src: url('./GolosText-700-normal-latin.woff2') format('woff2'); }
+/* cyrillic */
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('./IBMPlexMono-400-normal-cyrillic.woff2') format('woff2'); }
+/* latin */
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('./IBMPlexMono-400-normal-latin.woff2') format('woff2'); }
+/* cyrillic */
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('./IBMPlexMono-500-normal-cyrillic.woff2') format('woff2'); }
+/* latin */
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('./IBMPlexMono-500-normal-latin.woff2') format('woff2'); }
+/* cyrillic */
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 400; font-display: swap; src: url('./Lora-400-italic-cyrillic.woff2') format('woff2'); }
+/* latin */
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 400; font-display: swap; src: url('./Lora-400-italic-latin.woff2') format('woff2'); }
+/* cyrillic */
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 500; font-display: swap; src: url('./Lora-500-italic-cyrillic.woff2') format('woff2'); }
+/* latin */
+@font-face { font-family: 'Lora'; font-style: italic; font-weight: 500; font-display: swap; src: url('./Lora-500-italic-latin.woff2') format('woff2'); }
+/* cyrillic */
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 400; font-display: swap; src: url('./Lora-400-normal-cyrillic.woff2') format('woff2'); }
+/* latin */
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 400; font-display: swap; src: url('./Lora-400-normal-latin.woff2') format('woff2'); }
+/* cyrillic */
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 500; font-display: swap; src: url('./Lora-500-normal-cyrillic.woff2') format('woff2'); }
+/* latin */
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 500; font-display: swap; src: url('./Lora-500-normal-latin.woff2') format('woff2'); }
+/* cyrillic */
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 600; font-display: swap; src: url('./Lora-600-normal-cyrillic.woff2') format('woff2'); }
+/* latin */
+@font-face { font-family: 'Lora'; font-style: normal; font-weight: 600; font-display: swap; src: url('./Lora-600-normal-latin.woff2') format('woff2'); }

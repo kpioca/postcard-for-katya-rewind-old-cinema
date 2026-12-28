@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#100b09">
+  <title>Сеанс для Катюши</title>
+  <meta name="description" content="Личный киносеанс для Катюши. Один билет, один зритель.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="mode-gate">
+
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8.2 4.9a1 1 0 0 1 1.5-.86l10.1 6.1a1.1 1.1 0 0 1 0 1.86L9.7 18.96a1 1 0 0 1-1.5-.86V4.9Z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.2" y="4.5" width="4" height="15" rx="1.1" fill="currentColor"/><rect x="13.8" y="4.5" width="4" height="15" rx="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-replay" viewBox="0 0 24 24"><path d="M19.2 8.2A8.4 8.4 0 1 0 20.4 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M19.8 3.8v5.1h-5.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.7 5.5 8.1 12l6.6 6.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5.5 7.3h13M5.5 12h13M5.5 16.7h8.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8c.55 6.35 3.85 9.65 10.2 10.2-6.35.55-9.65 3.85-10.2 10.2C11.45 15.85 8.15 12.55 1.8 12 8.15 11.45 11.45 8.15 12 1.8Z" fill="currentColor"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 32 22"><path d="M3 4.5h26v4.1a3.4 3.4 0 0 0 0 6.8v4.1H3v-4.1a3.4 3.4 0 0 0 0-6.8V4.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M21 5v14" stroke="currentColor" stroke-width="1.4" stroke-dasharray="2 3" stroke-linecap="round"/></symbol>
+  <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4.4 14.4v-2.2a7.6 7.6 0 0 1 15.2 0v2.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="3.6" y="13.2" width="4.3" height="7.1" rx="2.1" fill="currentColor"/><rect x="16.1" y="13.2" width="4.3" height="7.1" rx="2.1" fill="currentColor"/></symbol>
+</svg>
+
+<svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="s-reel" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    <circle cx="100" cy="100" r="76" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="4 9"/>
+    <circle cx="100" cy="100" r="17" fill="none" stroke="currentColor" stroke-width="4"/>
+    <circle cx="100" cy="52" r="22" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <circle cx="141.6" cy="76" r="22" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <circle cx="141.6" cy="124" r="22" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <circle cx="100" cy="148" r="22" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <circle cx="58.4" cy="124" r="22" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <circle cx="58.4" cy="76" r="22" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <circle cx="100" cy="100" r="5" fill="currentColor"/>
+  </symbol>
+</svg>
+
+<!-- ============================================================
+     GATE: билет и выбор входа
+     ============================================================ -->
+<div class="gate" id="gate">
+  <div class="gate__ambient" aria-hidden="true">
+    <span class="gate__beam gate__beam--a"></span>
+    <span class="gate__beam gate__beam--b"></span>
+    <svg class="reel gate__reel" viewBox="0 0 200 200" aria-hidden="true"><use href="#s-reel"/></svg>
+    <svg class="reel gate__reel gate__reel--sm" viewBox="0 0 200 200" aria-hidden="true"><use href="#s-reel"/></svg>
+    <div class="dust dust--gate">
+      <i style="--x:14%;--y:32%;--d:0s;--t:17s;--s:3px"></i>
+      <i style="--x:27%;--y:70%;--d:-3s;--t:21s;--s:2px"></i>
+      <i style="--x:64%;--y:24%;--d:-7s;--t:19s;--s:2px"></i>
+      <i style="--x:78%;--y:60%;--d:-2s;--t:23s;--s:4px"></i>
+      <i style="--x:88%;--y:38%;--d:-11s;--t:18s;--s:2px"></i>
+      <i style="--x:47%;--y:14%;--d:-5s;--t:16s;--s:3px"></i>
+      <i style="--x:8%;--y:78%;--d:-9s;--t:22s;--s:2px"></i>
+      <i style="--x:72%;--y:84%;--d:-4s;--t:20s;--s:3px"></i>
+      <i style="--x:38%;--y:46%;--d:-13s;--t:24s;--s:1.5px"></i>
+      <i style="--x:93%;--y:76%;--d:-6s;--t:18s;--s:2px"></i>
+    </div>
+    <div class="gate__vignette"></div>
+  </div>
+
+  <main class="gate__inner">
+    <div class="ticket-wrap">
+      <article class="ticket" aria-labelledby="card-title">
+        <div class="ticket__stub" aria-hidden="true">
+          <span class="ticket__stub-word">кино</span>
+          <span class="ticket__stub-num">01</span>
+          <span class="ticket__stub-word">билет</span>
+        </div>
+        <div class="ticket__body">
+          <div class="ticket__head">
+            <p class="ticket__overline">особый показ · один сеанс</p>
+            <span class="seal" aria-hidden="true">сеанс<strong>№ 1</strong>для тебя</span>
+          </div>
+          <h1 class="ticket__title" id="card-title">
+            <span>Сеанс</span>
+            <em>для Катюши</em>
+          </h1>
+          <p class="ticket__sub">старое кино в одном действии</p>
+
+          <dl class="ticket__meta">
+            <div><dt>место</dt><dd>там, где тебе спокойно</dd></div>
+            <div><dt>время</dt><dd>когда захочешь</dd></div>
+            <div><dt>в главной роли</dt><dd>ты</dd></div>
+          </dl>
+
+          <p class="ticket__note">Рядом — никого, если тебе так нужно.<br>Можно смотреть одна, поставить на паузу или просто читать.</p>
+
+          <div class="ticket__foot">
+            <span>музыка — Перемотка, «Старое кино»</span>
+            <span class="ticket__foot-dot" aria-hidden="true">✦</span>
+            <span>≈ 3 минуты</span>
+          </div>
+        </div>
+      </article>
+      <span class="ticket-shadow" aria-hidden="true"></span>
+    </div>
+
+    <div class="gate__actions" id="gateActions">
+      <button class="btn btn--primary btn--lg" id="btnStart" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+        <span>Начать сеанс</span>
+      </button>
+      <button class="btn btn--ghost btn--lg" id="btnReadFirst" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-text"/></svg>
+        <span>Прочитать текстом</span>
+      </button>
+    </div>
+    <p class="gate__hint">
+      <svg class="icon" aria-hidden="true"><use href="#i-headphones"/></svg>
+      <span>Звук включится после нажатия. Слушай, как удобно: в наушниках или без.</span>
+    </p>
+    <p class="gate__error" id="gateError" role="alert" hidden></p>
+  </main>
+</div>
+
+<!-- ============================================================
+     STAGE: сам сеанс
+     ============================================================ -->
+<div class="stage" id="stage" hidden>
+
+  <header class="topbar">
+    <div class="topbar__brand" aria-hidden="true">
+      <svg class="icon icon--star"><use href="#i-star"/></svg>
+      <span>Сеанс для Катюши</span>
+    </div>
+    <div class="topbar__chapter" aria-label="Текущая глава">
+      <span class="bar-label" id="barLabel">01</span>
+      <span class="bar-total" id="barTotal">/ 10</span>
+      <span class="bar-title" id="barTitle">Привет</span>
+    </div>
+    <div class="topbar__actions">
+      <button class="pill-btn" id="btnPause" type="button" aria-label="Пауза">
+        <svg class="icon icon--pause" aria-hidden="true"><use href="#i-pause"/></svg>
+        <span class="pill-btn__label">Пауза</span>
+      </button>
+      <button class="pill-btn" id="btnReader" type="button" aria-label="Открыть текст открытки">
+        <svg class="icon" aria-hidden="true"><use href="#i-text"/></svg>
+        <span class="pill-btn__label">Текст</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="scenes" id="scenes">
+
+    <!-- 01 · Привет -->
+    <section class="scene scene-1 scene--textfocus scene--hall is-active" id="scene-1" data-scene="0" aria-labelledby="h-s1">
+      <div class="scene__fx fx-hall" aria-hidden="true">
+        <span class="beam beam--hall-a"></span>
+        <span class="beam beam--hall-b"></span>
+        <span class="hall-glow"></span>
+        <div class="reel reel--scene1 anim"><svg viewBox="0 0 200 200"><use href="#s-reel"/></svg></div>
+        <div class="dust dust--scene1">
+          <i style="--x:20%;--y:28%;--d:-2s;--t:16s;--s:2px"></i>
+          <i style="--x:62%;--y:32%;--d:-8s;--t:19s;--s:3px"></i>
+          <i style="--x:82%;--y:64%;--d:-4s;--t:21s;--s:2px"></i>
+          <i style="--x:43%;--y:74%;--d:-11s;--t:17s;--s:1.5px"></i>
+          <i style="--x:73%;--y:22%;--d:-6s;--t:20s;--s:2px"></i>
+          <i style="--x:30%;--y:56%;--d:-13s;--t:23s;--s:2.5px"></i>
+        </div>
+      </div>
+      <div class="scene__inner">
+        <div class="caption-wrap caption-wrap--focus">
+          <p class="kicker"><span class="kicker__num">01</span><span class="kicker__line"></span><span>Привет</span></p>
+          <h2 class="sr-only" id="h-s1">Привет</h2>
+          <div class="captions captions--hero" data-captions="1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · Прости -->
+    <section class="scene scene-2 scene--textfocus scene--skysoft" id="scene-2" data-scene="1" aria-labelledby="h-s2">
+      <div class="scene__fx fx-skysoft" aria-hidden="true">
+        <div class="parallax parallax--soft" data-parallax data-parallax-soft>
+          <div class="parallax__layer" data-depth="0.04"><img src="assets/img/parallax/01-sky.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.12"><img src="assets/img/parallax/02-far-panels.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.24"><img src="assets/img/parallax/03-mid.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.40"><img src="assets/img/parallax/04-yard.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.66"><img src="assets/img/parallax/05-front.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer parallax__layer--atmo" data-depth="0.18"><img src="assets/img/parallax/06-atmo.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__snow" data-snow="14"></div>
+        </div>
+        <span class="fx-skysoft__wash"></span>
+        <span class="fx-skysoft__warm"></span>
+      </div>
+      <div class="scene__inner scene__inner--left">
+        <div class="caption-wrap caption-wrap--confession">
+          <p class="kicker"><span class="kicker__num">02</span><span class="kicker__line"></span><span>Прости</span></p>
+          <h2 class="sr-only" id="h-s2">Прости</h2>
+          <div class="captions captions--confession" data-captions="2"></div>
+          <p class="confession-foot" aria-hidden="true">без «но» и без спешки</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Дом -->
+    <section class="scene scene-3 scene--cozy scene--kitchen" id="scene-3" data-scene="2" aria-labelledby="h-s3">
+      <div class="scene__fx fx-kitchen fx-kitchen--home" aria-hidden="true">
+        <div class="parallax parallax--kitchen" data-parallax>
+          <div class="parallax__layer" data-depth="0.03"><img src="assets/img/parallax-kitchen/01-sky.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.07"><img src="assets/img/parallax-kitchen/02-far-panels.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.18"><img src="assets/img/parallax-kitchen/04-yard.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer parallax__layer--kitchen" data-depth="0.48"><img src="assets/img/parallax-kitchen/05-kitchen.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer parallax__layer--atmo" data-depth="0.10"><img src="assets/img/parallax-kitchen/06-atmo.webp" alt="" width="1344" height="756" decoding="async"></div>
+        </div>
+        <span class="fx-kitchen__wash"></span>
+        <span class="fx-kitchen__vignette"></span>
+      </div>
+      <div class="scene__inner scene__inner--home">
+        <div class="copy">
+          <p class="kicker"><span class="kicker__num">03</span><span class="kicker__line"></span><span>Дом</span></p>
+          <h2 class="display" id="h-s3">Дом</h2>
+          <div class="captions captions--body" data-captions="3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Ты — художник -->
+    <section class="scene scene-4 scene--split scene--gallery" id="scene-4" data-scene="3" aria-labelledby="h-s4">
+      <div class="scene__fx fx-paper" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="scene__inner scene__grid scene__grid--text-left">
+        <div class="copy">
+          <p class="kicker"><span class="kicker__num">04</span><span class="kicker__line"></span><span>Ты — художник</span></p>
+          <h2 class="display display--md" id="h-s4">Ты — <em>художник</em></h2>
+          <div class="captions captions--body" data-captions="4"></div>
+        </div>
+        <div class="visual art-stack">
+          <figure class="art art--main">
+            <img src="assets/img/art-alex.webp" alt="Акварельный портрет рыжеволосого персонажа Алекса на странице скетчбука" width="1147" height="1600" decoding="async">
+            <figcaption><span>Алекс</span><span>твой рисунок</span></figcaption>
+          </figure>
+          <figure class="art art--small">
+            <img src="assets/img/art-alex-full.webp" alt="Ещё один акварельный рисунок из скетчбука: красноволосый персонаж в полный рост" width="747" height="1278" decoding="async">
+            <figcaption><span>из скетчбука</span></figcaption>
+          </figure>
+          <span class="tape tape--one" aria-hidden="true"></span>
+          <span class="tape tape--two" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · Руки, которые умеют -->
+    <section class="scene scene-5 scene--split scene--hands" id="scene-5" data-scene="4" aria-labelledby="h-s5">
+      <div class="scene__fx fx-yarn" aria-hidden="true"><span></span><span></span></div>
+      <div class="scene__inner scene__grid scene__grid--visual-left">
+        <div class="visual snap-stack">
+          <div class="yarn-chips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <figure class="snap snap--hat">
+            <img src="assets/img/kate-hat.webp" alt="Катя в разноцветной вязаной шапке, которую связала сама, с чёрным котом на руках" width="640" height="1138" decoding="async">
+            <figcaption><span>шапка</span><span>связана тобой</span></figcaption>
+          </figure>
+          <figure class="snap snap--guitar">
+            <img src="assets/img/kate-guitar.webp" alt="Рука Кати на грифе её мятно-зелёной электрогитары" width="640" height="853" decoding="async">
+            <figcaption><span>гитара</span><span>твоя</span></figcaption>
+          </figure>
+        </div>
+        <div class="copy">
+          <p class="kicker"><span class="kicker__num">05</span><span class="kicker__line"></span><span>Руки, которые умеют</span></p>
+          <h2 class="display display--md" id="h-s5">Руки, которые <em>умеют</em></h2>
+          <div class="captions captions--body captions--dense" data-captions="5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · Собаки и мечта -->
+    <section class="scene scene-6 scene--split scene--dogs" id="scene-6" data-scene="5" aria-labelledby="h-s6">
+      <div class="scene__fx fx-dogs" aria-hidden="true"><span></span><span></span></div>
+      <div class="scene__inner scene__grid scene__grid--text-left">
+        <div class="copy">
+          <p class="kicker"><span class="kicker__num">06</span><span class="kicker__line"></span><span>Собаки и мечта</span></p>
+          <h2 class="display display--md" id="h-s6">Собаки <em>и мечта</em></h2>
+          <div class="captions captions--body" data-captions="6"></div>
+        </div>
+        <div class="visual dog-sheet">
+          <figure class="dog dog--plyusha">
+            <img src="assets/img/dog-plyusha.webp" alt="Плюша — французский бульдог крупным планом" width="640" height="853" decoding="async">
+            <figcaption>Плюша</figcaption>
+          </figure>
+          <figure class="dog dog--venya">
+            <img src="assets/img/dog-venya.webp" alt="Веня — бульдог в венке из жёлтых цветов" width="640" height="853" decoding="async">
+            <figcaption>Веня</figcaption>
+          </figure>
+          <figure class="dog dog--future">
+            <img src="assets/img/dog-setter.webp" alt="Ирландский сеттер — рыжий пёс с длинной шерстью" width="413" height="800" decoding="async">
+            <figcaption><span>когда-нибудь</span><span>ирландский сеттер</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · Характер -->
+    <section class="scene scene-7 scene--sky scene--parallax" id="scene-7" data-scene="6" aria-labelledby="h-s7">
+      <div class="scene__fx fx-panels" aria-hidden="true">
+        <div class="parallax parallax--hero" data-parallax>
+          <div class="parallax__layer" data-depth="0.04"><img src="assets/img/parallax/01-sky.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.12"><img src="assets/img/parallax/02-far-panels.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.24"><img src="assets/img/parallax/03-mid.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.42"><img src="assets/img/parallax/04-yard.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.68"><img src="assets/img/parallax/05-front.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer parallax__layer--atmo" data-depth="0.18"><img src="assets/img/parallax/06-atmo.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <span class="parallax__lamp" aria-hidden="true"></span>
+          <div class="parallax__snow" data-snow="26"></div>
+        </div>
+        <span class="fx-panels__wash"></span>
+        <span class="fx-panels__vignette"></span>
+      </div>
+      <div class="scene__inner scene__inner--sky">
+        <div class="caption-wrap caption-wrap--sky">
+          <p class="kicker kicker--light"><span class="kicker__num">07</span><span class="kicker__line"></span><span>Характер</span></p>
+          <h2 class="display display--sky" id="h-s7">Характер</h2>
+          <div class="captions captions--sky" data-captions="7"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · Красивая -->
+    <section class="scene scene-8 scene--split scene--portraits" id="scene-8" data-scene="7" aria-labelledby="h-s8">
+      <div class="scene__fx fx-rose" aria-hidden="true"><span></span><span></span></div>
+      <div class="scene__inner scene__grid scene__grid--text-left">
+        <div class="copy">
+          <p class="kicker"><span class="kicker__num">08</span><span class="kicker__line"></span><span>Красивая</span></p>
+          <h2 class="display display--md" id="h-s8">Красивая</h2>
+          <div class="captions captions--body" data-captions="8"></div>
+        </div>
+        <div class="visual portrait-stack">
+          <figure class="photo portrait portrait--blonde">
+            <img src="assets/img/kate-blonde.webp" alt="Катя со светлыми волосами, рука у щеки" width="640" height="1137" decoding="async">
+            <figcaption>блонд</figcaption>
+          </figure>
+          <figure class="photo portrait portrait--beret">
+            <img src="assets/img/kate-beret.webp" alt="Катя в тёмной кепке и очках, с фиолетовыми волосами" width="844" height="1500" decoding="async">
+            <figcaption>в кепке</figcaption>
+          </figure>
+          <figure class="photo portrait portrait--main">
+            <img src="assets/img/kate-now.webp" alt="Катя с фиолетовыми волосами, подпирает щёку рукой" width="640" height="1138" decoding="async">
+            <figcaption>сейчас</figcaption>
+          </figure>
+          <p class="portrait-note">в каком бы виде — <em>всегда</em></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Антракт · Наши миры -->
+    <section class="scene scene-9 scene--interlude" id="scene-9" data-scene="8" aria-labelledby="h-s9">
+      <div class="scene__fx fx-dream" aria-hidden="true">
+        <span class="aurora aurora--one"></span>
+        <span class="aurora aurora--two"></span>
+        <span class="aurora aurora--three"></span>
+        <div class="stars" data-stars="34"></div>
+      </div>
+      <div class="scene__inner scene__inner--interlude">
+        <div class="interlude__copy">
+          <p class="kicker kicker--light kicker--center interlude-anim interlude-anim--1"><span class="kicker__num">✦</span><span class="kicker__line"></span><span>Антракт</span></p>
+          <h2 class="display display--dream interlude-anim interlude-anim--2" id="h-s9">Наши <em>миры</em></h2>
+          <p class="interlude__lead interlude-anim interlude-anim--3">Дримкор. Творчество.<br>Своя игра. Свой мерч.</p>
+          <p class="interlude__sub interlude-anim interlude-anim--4">Я помню, о чём мы мечтаем.</p>
+        </div>
+        <div class="constellation interlude-anim interlude-anim--5" aria-label="Персонажи и миры, которые вы придумали">
+          <figure class="world-card world-card--night">
+            <img src="assets/img/world-night.webp" alt="Ночной рисунок: двое персонажей сидят под звёздами" width="1033" height="500" decoding="async">
+            <figcaption>под звёздами</figcaption>
+          </figure>
+          <figure class="world-card world-card--endy">
+            <img src="assets/img/world-endy.webp" alt="Рисунок: рыжий персонаж и светящееся существо" width="655" height="1300" decoding="async">
+            <figcaption>энди</figcaption>
+          </figure>
+          <figure class="world-card world-card--alex">
+            <img src="assets/img/world-alex.webp" alt="Гранёная 3D-модель персонажа Алекса" width="760" height="760" decoding="async">
+            <figcaption>алекс</figcaption>
+          </figure>
+          <figure class="world-card world-card--cat">
+            <img src="assets/img/world-cat.webp" alt="Оранжевый воксельный котик с крыльями, которого сделал Влад" width="720" height="600" decoding="async">
+            <figcaption>котик</figcaption>
+          </figure>
+        </div>
+        <p class="interlude__foot interlude-anim interlude-anim--6">твои персонажи · наши мечты · <span>это остаётся</span></p>
+      </div>
+    </section>
+
+    <!-- 09 · Ты важна -->
+    <section class="scene scene-10 scene--finale scene--kitchen" id="scene-10" data-scene="9" aria-labelledby="h-s10">
+      <div class="scene__fx fx-kitchen fx-kitchen--finale" aria-hidden="true">
+        <div class="parallax parallax--kitchen" data-parallax>
+          <div class="parallax__layer" data-depth="0.03"><img src="assets/img/parallax-kitchen/01-sky.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.07"><img src="assets/img/parallax-kitchen/02-far-panels.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.18"><img src="assets/img/parallax-kitchen/04-yard.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer parallax__layer--kitchen" data-depth="0.48"><img src="assets/img/parallax-kitchen/05-kitchen.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer parallax__layer--atmo" data-depth="0.10"><img src="assets/img/parallax-kitchen/06-atmo.webp" alt="" width="1344" height="756" decoding="async"></div>
+        </div>
+        <span class="fx-kitchen__wash"></span>
+        <span class="fx-kitchen__vignette"></span>
+      </div>
+      <div class="scene__inner scene__inner--center">
+        <p class="kicker kicker--center"><span class="kicker__num">09</span><span class="kicker__line"></span><span>Ты важна</span></p>
+        <h2 class="sr-only" id="h-s10">Ты важна</h2>
+        <div class="finale-lines">
+          <p class="finale-line finale-line--first">Ты для меня главный приоритет.</p>
+          <p class="finale-line finale-line--second">Ты важна просто потому,<br><em>что ты есть.</em></p>
+        </div>
+        <p class="finale-mark" aria-hidden="true"><svg class="icon"><use href="#i-star"/></svg></p>
+      </div>
+    </section>
+
+    <!-- 10 · Конец -->
+    <section class="scene scene-11 scene--credits scene--kitchen" id="scene-11" data-scene="10" aria-labelledby="h-s11">
+      <div class="scene__fx fx-kitchen fx-kitchen--credits" aria-hidden="true">
+        <div class="parallax parallax--kitchen" data-parallax>
+          <div class="parallax__layer" data-depth="0.03"><img src="assets/img/parallax-kitchen/01-sky.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.07"><img src="assets/img/parallax-kitchen/02-far-panels.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer" data-depth="0.18"><img src="assets/img/parallax-kitchen/04-yard.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer parallax__layer--kitchen" data-depth="0.48"><img src="assets/img/parallax-kitchen/05-kitchen.webp" alt="" width="1344" height="756" decoding="async"></div>
+          <div class="parallax__layer parallax__layer--atmo" data-depth="0.10"><img src="assets/img/parallax-kitchen/06-atmo.webp" alt="" width="1344" height="756" decoding="async"></div>
+        </div>
+        <span class="fx-kitchen__wash"></span>
+        <span class="fx-kitchen__vignette"></span>
+      </div>
+      <div class="scene__inner scene__inner--credits">
+        <div class="credits__content">
+          <p class="kicker kicker--center"><span class="kicker__num">10</span><span class="kicker__line"></span><span>Конец</span></p>
+          <h2 class="sr-only" id="h-s11">Конец</h2>
+          <p class="fin-love">Я люблю тебя, <em>Катюша</em>.</p>
+          <p class="fin-next">И я рядом — когда захочешь.</p>
+
+          <div class="credits" id="credits">
+            <div class="credits__rule" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+            <p class="credits__end">Конец</p>
+            <dl class="credits__list">
+              <div><dt>в главной роли</dt><dd>Катюша</dd></div>
+              <div><dt>голос за кадром</dt><dd>Влад</dd></div>
+              <div><dt>музыка</dt><dd>Перемотка — «Старое кино»</dd></div>
+              <div class="credits__cats"><dt>в зале</dt><dd>Яша и Валя
+                <span class="cat-faces" aria-hidden="true"><img src="assets/img/cat-yasha.webp" alt="" width="800" height="600"><img src="assets/img/cat-valya.webp" alt="" width="800" height="600"></span></dd></div>
+            </dl>
+            <p class="credits__sign">слова — для тебя</p>
+          </div>
+
+          <div class="credits__actions">
+            <button class="btn btn--primary btn--sm" id="btnReplay" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-replay"/></svg>
+              <span>Пересмотреть</span>
+            </button>
+            <button class="btn btn--ghost btn--sm" id="btnReader2" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-text"/></svg>
+              <span>Прочитать текстом</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bottombar">
+    <button class="pill-btn pill-btn--back" id="btnBack" type="button" aria-label="Предыдущая глава">
+      <svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>
+      <span class="pill-btn__label">Назад</span>
+    </button>
+    <div class="rail" aria-hidden="true">
+      <div class="rail__track"><span class="rail__fill" id="railFill"></span></div>
+      <div class="rail__ticks" id="railTicks"></div>
+    </div>
+    <span class="timecode" id="timecode" aria-hidden="true">0:00 / 3:12</span>
+  </footer>
+
+  <div class="pause-veil" id="pauseVeil" hidden>
+    <p class="pause-veil__label">Пауза</p>
+    <button class="resume-btn" id="btnResume" type="button">
+      <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+      <span>Продолжить</span>
+    </button>
+    <p class="pause-veil__hint">Музыка и голос остановлены. Можно вернуться, когда будешь готова.</p>
+  </div>
+
+  <p class="sr-only" id="liveStatus" aria-live="polite"></p>
+  <audio id="audio" src="assets/audio/film.mp3" preload="auto" playsinline></audio>
+</div>
+
+<!-- ============================================================
+     READER: весь текст крупным шрифтом
+     ============================================================ -->
+<section class="reader" id="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle" hidden>
+  <div class="reader__inner">
+    <div class="reader__top">
+      <div class="reader__brand"><svg class="icon icon--star" aria-hidden="true"><use href="#i-star"/></svg><span>Сеанс для Катюши</span></div>
+      <button class="pill-btn" id="btnReaderClose" type="button" aria-label="Закрыть текст">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+        <span class="pill-btn__label">Закрыть</span>
+      </button>
+    </div>
+    <header class="reader__head">
+      <p class="eyebrow">если удобнее читать</p>
+      <h2 id="readerTitle">Текст сеанса</h2>
+      <p class="reader__intro">Тот же текст, что звучит в открытке. Крупными буквами, без спешки.</p>
+    </header>
+
+    <div class="reader__body">
+      <article class="reader__block">
+        <p class="reader__meta"><span>01</span> Привет</p>
+        <p>Катенька, привет. Я знаю, что тебе сейчас больно и ты хочешь побыть одна. Мне захотелось сделать для тебя что-то тёплое.</p>
+      </article>
+      <article class="reader__block">
+        <p class="reader__meta"><span>02</span> Прости</p>
+        <p>Прости, что был холоден и невнимателен к тебе. Мне жаль, что я не замечал того, что для тебя важно.</p>
+      </article>
+      <article class="reader__block">
+        <p class="reader__meta"><span>03</span> Дом</p>
+        <p>Катя, ты у меня очень заботливая. Я ценю все твои знаки внимания в мою сторону. Ты для меня тот дом, куда я хочу возвращаться, где я могу открыться и не стыдиться. Мне с тобой очень хорошо. И я хочу, чтобы ты рядом со мной тоже чувствовала себя дома, могла расслабиться, не быть сильной.</p>
+      </article>
+      <article class="reader__block">
+        <p class="reader__meta"><span>04</span> Ты — художник</p>
+        <p>Я очень люблю твои рисунки, даже когда ты ими недовольна и не хочешь никому показывать. Я правда считаю, что ты рисуешь лучше меня. Мне грустно, что ты так критична к себе.</p>
+      </article>
+      <article class="reader__block">
+        <p class="reader__meta"><span>05</span> Руки, которые умеют</p>
+        <p>Кать, ты столько всего умеешь делать руками. И рисуешь, и вяжешь, и на гитаре играешь, и про ремонт много чего знаешь, мебель умеешь собирать, делать разный кастом своими руками. Мне очень понравилась твоя вязаная шапка, и твоя идея с кастомом двери. Я надеюсь, ты будешь и дальше делать разные красивые штуки, а я хотел бы поучаствовать с тобой в их создании. Ты очень талантлива, я восхищаюсь тем, сколько всего ты умеешь.</p>
+      </article>
+      <article class="reader__block">
+        <p class="reader__meta"><span>06</span> Собаки и мечта</p>
+        <p>Про собак ты мне столько всего тоже рассказала, столько всего знаешь! Хоть и я сам не особо близок с собаками, я помню, как тебе нравится ирландский сеттер, и я уверен, что однажды он появится.</p>
+      </article>
+      <article class="reader__block">
+        <p class="reader__meta"><span>07</span> Характер</p>
+        <p>Ты верная, честная и очень сильная. Всегда готова заступиться как за себя, так и за близких, умеешь собирать вокруг себя людей. И ты заслуживаешь, чтобы о тебе заботились так же, как ты о других. Но ты не обязана быть сильной всегда, рядом со мной ты можешь быть любой.</p>
+      </article>
+      <article class="reader__block">
+        <p class="reader__meta"><span>08</span> Красивая</p>
+        <p>Для меня ты очень красивая, всегда красивая, в каком бы ты виде ни была. Хоть на работе, хоть дома. Я искренне любуюсь тобой. Мне нравится слушать твой голос, я считаю его очень милым и теплым.</p>
+      </article>
+      <article class="reader__block">
+        <p class="reader__meta"><span>09</span> Ты важна</p>
+        <p>Ты для меня главный приоритет. Ты важна просто потому, что ты есть.</p>
+      </article>
+      <article class="reader__block reader__block--last">
+        <p class="reader__meta"><span>10</span> Конец</p>
+        <p>Я люблю тебя, Катюша. И я рядом — когда захочешь.</p>
+      </article>
+    </div>
+
+    <footer class="reader__foot">
+      <button class="btn btn--primary" id="btnReaderListen" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+        <span>Начать сеанс со звуком</span>
+      </button>
+      <p>Сеанс идёт три минуты. Его можно поставить на паузу или пересмотреть.</p>
+    </footer>
+  </div>
+</section>
+
+<noscript>
+  <div class="noscript">Для сеанса нужен включённый JavaScript — без него открытка не сможет показать сцены и включить звук. Включи его, пожалуйста, и обнови страницу.</div>
+</noscript>
+
+<script src="assets/js/timeline-data.js" defer></script>
+<script src="assets/js/app.js" defer></script>
+</body>
+</html>
